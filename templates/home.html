@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}Accueil - Système de Login{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="jumbotron bg-light p-5 rounded">
+            <h1 class="display-4">Bienvenue!</h1>
+            <p class="lead">Système de gestion d'utilisateurs avec Flask et MySQL</p>
+            <hr class="my-4">
+            {% if not session.user_id %}
+                <p>Connectez-vous ou créez un compte pour accéder à votre profil.</p>
+                <a class="btn btn-primary btn-lg me-3" href="{{ url_for('login') }}" role="button">Se connecter</a>
+                <a class="btn btn-success btn-lg" href="{{ url_for('register') }}" role="button">S'inscrire</a>
+            {% else %}
+                <p>Bonjour {{ session.user_login }}! Bienvenue sur votre espace personnel.</p>
+                <a class="btn btn-primary btn-lg" href="{{ url_for('profile') }}" role="button">Voir le profil</a>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

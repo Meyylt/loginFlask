@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}Inscription{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h3 class="text-center">Inscription</h3>
+            </div>
+            <div class="card-body">
+                <form method="POST">
+                    <div class="mb-3">
+                        <label for="user_login" class="form-label">Nom d'utilisateur</label>
+                        <input type="text" class="form-control" id="user_login" name="user_login" required>
+                        <div class="form-text">Choisissez un nom d'utilisateur unique</div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="user_compte_id" class="form-label">ID de compte</label>
+                        <input type="number" class="form-control" id="user_compte_id" name="user_compte_id" required min="1">
+                        <div class="form-text">Choisissez un ID de compte unique (nombre entier positif)</div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="user_password" class="form-label">Mot de passe</label>
+                        <input type="password" class="form-control" id="user_password" name="user_password" required minlength="6">
+                        <div class="form-text">Minimum 6 caractères</div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="user_mail" class="form-label">Email</label>
+                        <input type="email" class="form-control" id="user_mail" name="user_mail" required>
+                        <div class="form-text">Votre adresse email unique</div>
+                    </div>
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-success">S'inscrire</button>
+                    </div>
+                </form>
+            </div>
+            <div class="card-footer text-center">
+                <small>Déjà un compte? <a href="{{ url_for('login') }}">Se connecter</a></small>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

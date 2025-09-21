@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% block title %}Accès interdit{% endblock %}
+
+{% block content %}
+<div class="text-center">
+    <h1 class="display-1">403</h1>
+    <p class="fs-3"><span class="text-danger">Accès interdit!</span></p>
+    <p class="lead">Vous n'avez pas l'autorisation d'accéder à cette page.</p>
+    <a href="{{ url_for('home') }}" class="btn btn-primary">Retour à l'accueil</a>
+</div>
+{% endblock %}
